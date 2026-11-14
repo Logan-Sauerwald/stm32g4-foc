@@ -1,0 +1,12 @@
+# Normalize all text files to LF in the repo and on checkout
+* text=auto eol=lf
+
+# Windows batch files need CRLF
+*.bat text eol=crlf
+
+# Binary files: never touch line endings, never try to diff as text
+*.png binary
+*.jpg binary
+*.pdf binary
+*.xlsx binary
+*.slx binary
