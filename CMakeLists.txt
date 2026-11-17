@@ -15,3 +15,10 @@ set(CMAKE_C_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_subdirectory(core)
+
+# Unit tests run on the host PC only, never on the STM32
+if(NOT CMAKE_CROSSCOMPILING)
+    enable_testing()
+    add_subdirectory(external/unity)
+    add_subdirectory(tests)
+endif()
