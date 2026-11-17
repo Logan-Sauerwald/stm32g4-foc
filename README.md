@@ -34,11 +34,21 @@ control, verified on a scope.
 
 ## Building
 
-_Coming in the next step._
+## Building
+
+Requires CMake 3.25+, Ninja, and gcc. After cloning, fetch submodules:
+
+```bash
+git submodule update --init
+```
 
 ## Testing
 
-_Coming soon._
+Configure, build, and run all unit tests on the host:
+
+```bash
+cmake --workflow --preset host
+```
 
 ## Roadmap
 
