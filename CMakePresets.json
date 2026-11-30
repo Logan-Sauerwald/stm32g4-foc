@@ -23,12 +23,26 @@
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Debug"
             }
+        },
+        {
+            "name": "firmware",
+            "displayName": "Firmware (STM32G431)",
+            "description": "Cross-compiled build for the Nucleo-G431RB",
+            "inherits": "base",
+            "toolchainFile": "${sourceDir}/cmake/arm-none-eabi.cmake",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
         }
     ],
     "buildPresets": [
         {
             "name": "host",
             "configurePreset": "host"
+        },
+        {
+            "name": "firmware",
+            "configurePreset": "firmware"
         }
     ],
     "testPresets": [
@@ -55,6 +69,19 @@
                 {
                     "type": "test",
                     "name": "host"
+                }
+            ]
+        },
+        {
+            "name": "firmware",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "firmware"
+                },
+                {
+                    "type": "build",
+                    "name": "firmware"
                 }
             ]
         }
