@@ -1,3 +1,9 @@
 [submodule "external/unity"]
 	path = external/unity
 	url = https://github.com/ThrowTheSwitch/Unity.git
+[submodule "external/cmsis_6"]
+	path = external/cmsis_6
+	url = https://github.com/ARM-software/CMSIS_6.git
+[submodule "external/cmsis-device-g4"]
+	path = external/cmsis-device-g4
+	url = https://github.com/STMicroelectronics/cmsis-device-g4.git
