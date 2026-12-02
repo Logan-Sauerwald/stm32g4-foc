@@ -3,6 +3,9 @@
     "[c]": {
         "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
     },
+    "files.associations": {
+        "*.ld": "linkerscript"
+    },
     "files.insertFinalNewline": true,
     "files.trimTrailingWhitespace": true
 }
