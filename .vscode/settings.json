@@ -7,5 +7,8 @@
         "*.ld": "linkerscript"
     },
     "files.insertFinalNewline": true,
-    "files.trimTrailingWhitespace": true
+    "files.trimTrailingWhitespace": true,
+    "clangd.arguments": [
+        "--query-driver=/opt/arm-gnu-toolchain-*/bin/arm-none-eabi-*"
+    ]
 }

@@ -17,7 +17,13 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_subdirectory(core)
 
 # Unit tests run on the host PC only, never on the STM32
-if(NOT CMAKE_CROSSCOMPILING)
+if(CMAKE_CROSSCOMPILING)
+    # Firmware build: startup code is assembly
+    enable_language(ASM)
+    add_subdirectory(platform)
+    add_subdirectory(app)
+else()
+    # Host build: unit tests only
     enable_testing()
     add_subdirectory(external/unity)
     add_subdirectory(tests)
