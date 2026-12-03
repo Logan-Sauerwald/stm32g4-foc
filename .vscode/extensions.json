@@ -3,6 +3,7 @@
         "ms-vscode-remote.remote-wsl",
         "llvm-vs-code-extensions.vscode-clangd",
         "ms-vscode.cmake-tools",
-        "editorconfig.editorconfig"
+        "editorconfig.editorconfig",
+        "marus25.cortex-debug"
     ]
 }

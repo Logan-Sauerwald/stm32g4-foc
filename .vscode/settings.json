@@ -10,5 +10,6 @@
     "files.trimTrailingWhitespace": true,
     "clangd.arguments": [
         "--query-driver=/opt/arm-gnu-toolchain-*/bin/arm-none-eabi-*"
-    ]
+    ],
+    "cortex-debug.armToolchainPath": "/opt/arm-gnu-toolchain-15.3.rel2-x86_64-arm-none-eabi/bin"
 }
