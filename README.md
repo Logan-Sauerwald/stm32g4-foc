@@ -1,11 +1,13 @@
 # STM32G4 FOC Motor Controller
 
+[![CI](https://github.com/Logan-Sauerwald/stm32g4-foc/actions/workflows/ci.yml/badge.svg)](https://github.com/Logan-Sauerwald/stm32g4-foc/actions/workflows/ci.yml)
+
 Field-oriented control (FOC) for a gimbal BLDC motor, written from scratch
 on an STM32G431. The goal is a full current-loop controller with a
 documented tuning process: from open-loop commutation through d/q current
 control, verified on a scope.
 
-**Status:** Phase 0 — build system, tooling and CI. No hardware yet.
+**Status:** Phase 0 complete (build system, unit tests, CI); hardware bring-up underway.
 
 ## Hardware
 
