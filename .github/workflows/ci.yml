@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  host-tests:
+    name: Host unit tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+
+      - name: Configure, build, and test
+        run: cmake --workflow --preset host
+
+  firmware-build:
+    name: Firmware build (STM32G431)
+    runs-on: ubuntu-24.04
+    env:
+      ARM_TOOLCHAIN_VERSION: 15.3.rel2
+      ARM_TOOLCHAIN_SHA256: 463df9665c246fa13bab2102115bbf83440661b6eb70b44f3dfd4712ca30037a
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+
+      - name: Install Arm GNU Toolchain (pinned)
+        run: |
+          TARBALL="arm-gnu-toolchain-${ARM_TOOLCHAIN_VERSION}-x86_64-arm-none-eabi.tar.xz"
+          URL="https://gitlab.arm.com/api/v4/projects/tooling%2Fgnu-toolchains-for-arm/packages/generic/gnu-toolchain/${ARM_TOOLCHAIN_VERSION}/${TARBALL}"
+          wget -q "${URL}"
+          echo "${ARM_TOOLCHAIN_SHA256}  ${TARBALL}" | sha256sum -c -
+          sudo tar -xf "${TARBALL}" -C /opt
+          echo "/opt/arm-gnu-toolchain-${ARM_TOOLCHAIN_VERSION}-x86_64-arm-none-eabi/bin" >> "$GITHUB_PATH"
+
+      - name: Build firmware
+        run: cmake --workflow --preset firmware
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: |
+            build/firmware/app/firmware.elf
+            build/firmware/app/firmware.map
+
+  format-check:
+    name: Format check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install clang-format
+        run: sudo apt-get update && sudo apt-get install -y clang-format-18
+
+      - name: Check formatting
+        run: git ls-files '*.c' '*.h' ':!:platform/' | xargs clang-format-18 --dry-run --Werror
