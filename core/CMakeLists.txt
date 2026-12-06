@@ -6,6 +6,6 @@ target_include_directories(foc_core
     PUBLIC include
 )
 
-target_compile_options(foc_core
-    PRIVATE -Wall -Wextra -Wconversion -Wshadow -Wdouble-promotion
+target_link_libraries(foc_core
+    PRIVATE foc_warnings
 )

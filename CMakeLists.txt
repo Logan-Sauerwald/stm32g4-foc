@@ -14,6 +14,8 @@ set(CMAKE_C_EXTENSIONS OFF)
 # Write compile_commands.json for clangd
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+include(cmake/warnings.cmake)
+
 add_subdirectory(core)
 
 # Unit tests run on the host PC only, never on the STM32
