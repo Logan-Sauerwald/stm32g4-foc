@@ -1,5 +1,6 @@
 add_library(drivers STATIC
     src/clock.c
+    src/systick.c
 )
 
 target_include_directories(drivers
