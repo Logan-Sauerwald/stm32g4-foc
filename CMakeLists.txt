@@ -23,6 +23,7 @@ if(CMAKE_CROSSCOMPILING)
     # Firmware build: startup code is assembly
     enable_language(ASM)
     add_subdirectory(platform)
+    add_subdirectory(drivers)
     add_subdirectory(app)
 else()
     # Host build: unit tests only

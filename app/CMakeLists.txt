@@ -4,7 +4,7 @@ add_executable(firmware
 
 target_link_libraries(firmware PRIVATE platform foc_core)
 
-target_link_libraries(firmware PRIVATE platform foc_core foc_warnings)
+target_link_libraries(firmware PRIVATE platform drivers foc_core foc_warnings)
 
 set(LINKER_SCRIPT ${PROJECT_SOURCE_DIR}/platform/stm32g431rb.ld)
 
