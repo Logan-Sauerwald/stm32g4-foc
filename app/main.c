@@ -2,6 +2,8 @@
 
 #include "stm32g4xx.h"
 
+#include "drivers/clock.h"
+
 static void delay(uint32_t count)
 {
     for (volatile uint32_t i = 0U; i < count; i++)
@@ -11,6 +13,8 @@ static void delay(uint32_t count)
 
 int main(void)
 {
+    clock_init();
+
     /* Enable the GPIOA peripheral clock */
     RCC->AHB2ENR |= RCC_AHB2ENR_GPIOAEN;
     (void)RCC->AHB2ENR; /* read back so the clock is running before GPIOA is touched */
