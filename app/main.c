@@ -3,17 +3,12 @@
 #include "stm32g4xx.h"
 
 #include "drivers/clock.h"
-
-static void delay(uint32_t count)
-{
-    for (volatile uint32_t i = 0U; i < count; i++)
-    {
-    }
-}
+#include "drivers/systick.h"
 
 int main(void)
 {
     clock_init();
+    systick_init(SystemCoreClock);
 
     /* Enable the GPIOA peripheral clock */
     RCC->AHB2ENR |= RCC_AHB2ENR_GPIOAEN;
@@ -24,9 +19,9 @@ int main(void)
 
     while (1)
     {
-        GPIOA->BSRR = GPIO_BSRR_BS5; /* set PA5: LED on */
-        delay(400000U);
-        GPIOA->BSRR = GPIO_BSRR_BR5; /* reset PA5: LED off */
-        delay(400000U);
+        GPIOA->BSRR = GPIO_BSRR_BS5; /* LED on */
+        systick_delay_ms(500U);
+        GPIOA->BSRR = GPIO_BSRR_BR5; /* LED off */
+        systick_delay_ms(500U);
     }
 }
